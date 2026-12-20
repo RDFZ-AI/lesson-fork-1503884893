@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="模拟食堂：实验里检测端只凭金额与重量两个读数独立识别并反馈；闯关里你是人类检测官 07，要在限时内多于机器检测 T-06 完成多单盲样复核。五夜评级、异象干扰与五种结局的 2D 纯前端推理对抗游戏。">
 <title>模拟食堂 · 值班终端</title>
+<script>
+(function () {
+  var base = document.createElement('base');
+  var pathname = location.pathname;
+  if (/\/index\.html$/.test(pathname)) {
+    pathname = pathname.slice(0, -'index.html'.length);
+  } else if (!pathname.endsWith('/')) {
+    pathname += '/';
+  }
+  base.href = new URL(pathname, location.href).href;
+  document.head.appendChild(base);
+})();
+</script>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
