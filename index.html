@@ -5,10 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="模拟食堂：实验里检测端只凭金额与重量两个读数独立识别并反馈；闯关里你是人类检测官 07，要在限时内多于机器检测 T-06 完成多单盲样复核。五夜评级、异象干扰与五种结局的 2D 纯前端推理对抗游戏。">
 <title>模拟食堂 · 值班终端</title>
+<script>
+(function () {
+  var base = document.createElement('base');
+  var url = new URL(window.location.href);
+  url.search = '';
+  url.hash = '';
+  if (/\/[^/]+\.html?$/i.test(url.pathname)) {
+    url.pathname = url.pathname.slice(0, url.pathname.lastIndexOf('/') + 1);
+  } else if (!url.pathname.endsWith('/')) {
+    url.pathname += '/';
+  }
+  base.href = url.href;
+  document.head.appendChild(base);
+})();
+</script>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <div id="app"></div>
+<aside aria-label="存档说明" style="position:fixed;bottom:0;left:0;right:0;z-index:10000;padding:3px 8px;background:#14232e;color:#fff;font-size:14px;text-align:center;pointer-events:none">进度仅保存在本机浏览器；平台登录不会上传、同步或认领本机存档。本课件不收集作答结果。</aside>
 <noscript><p style="padding:24px;color:#fff">需要启用 JavaScript 才能运行《模拟食堂》。</p></noscript>
 <script src="data/bundle.js"></script>
 <script src="sim/engine.js"></script>
