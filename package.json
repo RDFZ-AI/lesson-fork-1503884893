@@ -1,0 +1,13 @@
+{
+  "name": "simulated-canteen",
+  "private": true,
+  "type": "commonjs",
+  "description": "模拟食堂：纯前端 2D 推理游戏与人类 vs T-06 限时对抗（零依赖，双击 index.html 可运行）",
+  "scripts": {
+    "test": "node tests/run-tests.mjs",
+    "eval": "node tools/eval.mjs",
+    "eval:quick": "node tools/eval.mjs --quick",
+    "smoke": "node tools/smoke.mjs",
+    "build:data": "node tools/build_data.mjs"
+  }
+}

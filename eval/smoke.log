@@ -1,0 +1,48 @@
+  shot 01-boot.png
+✓ 启动屏 2D 场景渲染
+  shot 02-tutorial-1.png
+  shot 03-tutorial-experiment.png
+  shot 03-tutorial-chapter.png
+  shot 03-tutorial-last.png
+  shot 04-map-start.png
+✓ 教程 7 页（含身份、实验终端识别与对抗闯关规则/评级/异象说明）；总览解锁链正确
+✓ 互动：大肥鱼气泡/大肥鱼配一单（合法随机 2 份不重复）/点托盘菜撤回/清空 均正常
+  shot 05-order-t1.png
+  shot 06-weigh-t1.png
+  shot 07-t1-feedback-modal.png
+  shot 08-t1-result.png
+✓ 实验一（识别模式）：给自己点「清蒸鱼 + 炒方便面」→ 上秤 → 检测端仅凭两读数独立反馈（已唯一确定，Top-1「炒方便面 + 清蒸鱼」，营养反馈类型 confirmed）；Node 独立复算逐字段一致；机器反馈日志已生成
+  shot 09-t2-order.png
+  shot 10-t2-feedback-modal.png
+  shot 10b-t2-truth-modal.png
+✓ 实验二（识别模式）：4 份「骨肉相连 + 多多鸡块 + 鸡米花 + 鸡排」→ 检测端直接反馈（无法唯一确定，Top-1 概率 6.4%，营养估算区间）；自己点单的确定营养 47 分 D 级；「再点一单」换种子正常；实验三已解锁、闯关仍锁定
+  shot 11-t3-feedback-modal.png
+  shot 12-t3-result.png
+  shot 13-map-tests-cleared.png
+✓ 实验三（识别模式）：3 份「清蒸鱼 + 毛血旺 + 糖醋排骨」→ 检测端直接反馈（无法唯一确定，estimate）；三项实验全程无后验会话/提问/提交；全部收到反馈后仅解锁周一
+✓ 页面内无任何开发者反馈/导出/日志入口，window 与 SimCanteen 上也没有反馈/上报模块；三项实验完成只写入本地游戏进度，localStorage 无任何日志或上报键
+  shot 13b-ch1-prep-night.png
+  shot 14-ch1-weigh-night.png
+  shot 15-ch1-infer-night.png
+✓ 闯关周一第 1 单：机器延迟起步 30s（期间不计抢答倒计时），终端无任何候选/直接提交；玩家从 8 道公开菜单里手动勾菜、可撤回，份数不符时禁止提交
+  shot 17-ch1-modal-night.png
+  shot 18-ch1-night-report.png
+  shot 19-map-after-ch1.png
+✓ 对抗闯关周一：默认规则 3 单/限时 150s/机器延后 30s 起步·24s·35% → 先在不计时的备菜阶段看完整 8 道公开菜单 → 开始后直接称 3 张封盘盲样 → 每单由玩家从公开菜单手动勾出盲样再提交、抢在 T-06 前命中（后厨核对共 2 次）→ 本夜评级 S（10/10 分、3 单人类命中）→ 解锁周二；总览展示 S 级与星章；全程不产生任何反馈日志
+  shot 20-ch5-weigh-night.png
+  shot 20b-ch5-question-night.png
+  shot 20d-ch5-solver-menu.png
+✓ 第五章互动：玩家绕过推荐，自选核对单「这盘里一共有 3 份菜吗？」递给后厨 → 回执按题回答并盖章
+  shot 20c-ch5-chosen-card-receipt.png
+  shot 22-ch5-result-card.png
+  shot 24-ch5-night-report.png
+  shot 25-ending-perfect.png
+  shot 26-map-perfect.png
+✓ 对抗闯关第五章：5 单·限时 600s（冒烟临时调弱机器）→ 不点单直接称 5 张封盘盲样 → 终端不列任何候选/直接提交，每单从 42 道公开菜单手动勾出盲样再提交 → 首单玩家自选核对单并逐条核验后厨回执（全夜共 34 次）→ 5 单全命中且零误判、机器 0 分 → 第五章 S（10/10）→ 五夜全 S 触发完美结局「金标准」；endingSeen/endingKey 已持久化；全程不产生任何反馈/上报记录
+  shot 27-settings.png
+  shot 28-after-reload.png
+✓ 刷新后完美结局进度（endingSeen / endingKey / 五夜通关 / 统计）完整保留；页面、SimCanteen 与 localStorage 均无任何反馈日志、上报模块或上报队列残留
+✓ 旧版存档（roundingMode=round）加载后自动迁移为 version 3 + tenth；玩家手动选回 round 则按 version 3 保留、刷新不再被覆盖
+  shot 28-noodle-7.5-feedback.png
+✓ 拉面回归：菜单卡「牛肉拉面小 ¥3.5 / 牛肉拉面大 ¥4.0」，合计 ¥7.5 → 上秤读数 ¥7.5（amountObs=75，mode=tenth），重量 400.0g；检测端仅凭两数反馈且与 Node 独立复算一致；meta.priceFixes 已记录勘误
+✓ 全程控制台 0 个错误/异常；截图输出到 eval/shots/

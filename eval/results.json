@@ -1,0 +1,1860 @@
+{
+ "meta": {
+  "script": "tools/eval.mjs",
+  "deterministic": true,
+  "note": "所有随机噪声由固定种子 mulberry32 生成；样本为均匀等距抽样。infer 只接收观测与公开上下文。",
+  "sigmas": [
+   1,
+   10
+  ],
+  "samplePerMenu": 8,
+  "maxQuestions": 6,
+  "quick": true
+ },
+ "rawFacts": {
+  "benchmark": "全楼层当日菜单枚举1~4道不重复菜，金额取整到元+重量±10g：唯一率0.00%~0.36%，平均候选48~1641个；金额精确到0.1元时唯一率仍仅0.06%~5.7%。",
+  "tutorial": "限定8道菜、固定点2道、取整到元+±10g：唯一率42.9%，平均候选2.0个。"
+ },
+ "fullMenus": {
+  "aggregate": {
+   "roundHard10": {
+    "menus": 25,
+    "totalCombos": 2548567,
+    "trials": 2548567,
+    "uniqueCount": 725,
+    "uniquePct": 0.03,
+    "meanCandidates": 522.258,
+    "maxCandidates": 8344,
+    "byMeal": {
+     "早餐·一层": {
+      "trials": 212729,
+      "unique": 195,
+      "menus": 5,
+      "uniquePct": 0.09,
+      "meanCandidates": 299.799
+     },
+     "午餐·一层": {
+      "trials": 671101,
+      "unique": 171,
+      "menus": 5,
+      "uniquePct": 0.03,
+      "meanCandidates": 569.359
+     },
+     "午餐·二层": {
+      "trials": 1566310,
+      "unique": 61,
+      "menus": 5,
+      "uniquePct": 0,
+      "meanCandidates": 1641.343
+     },
+     "午餐·三层": {
+      "trials": 33677,
+      "unique": 120,
+      "menus": 5,
+      "uniquePct": 0.36,
+      "meanCandidates": 54.36
+     },
+     "晚餐·一层": {
+      "trials": 64750,
+      "unique": 178,
+      "menus": 5,
+      "uniquePct": 0.27,
+      "meanCandidates": 47.687
+     }
+    }
+   },
+   "tenthHard10": {
+    "menus": 25,
+    "totalCombos": 2548567,
+    "trials": 2548567,
+    "uniqueCount": 10836,
+    "uniquePct": 0.43,
+    "meanCandidates": 65.374,
+    "maxCandidates": 1667,
+    "byMeal": {
+     "早餐·一层": {
+      "trials": 212729,
+      "unique": 3213,
+      "menus": 5,
+      "uniquePct": 1.51,
+      "meanCandidates": 32.099
+     },
+     "午餐·一层": {
+      "trials": 671101,
+      "unique": 1580,
+      "menus": 5,
+      "uniquePct": 0.24,
+      "meanCandidates": 74.317
+     },
+     "午餐·二层": {
+      "trials": 1566310,
+      "unique": 932,
+      "menus": 5,
+      "uniquePct": 0.06,
+      "meanCandidates": 202.588
+     },
+     "午餐·三层": {
+      "trials": 33677,
+      "unique": 1420,
+      "menus": 5,
+      "uniquePct": 4.22,
+      "meanCandidates": 11.064
+     },
+     "晚餐·一层": {
+      "trials": 64750,
+      "unique": 3691,
+      "menus": 5,
+      "uniquePct": 5.7,
+      "meanCandidates": 7.164
+     }
+    }
+   },
+   "gaussBySigma": {
+    "1": {
+     "samples": 200,
+     "startTop1ProbMean": 0.063,
+     "startTop5HitPct": 10.5,
+     "startMeanEffective": 419.75,
+     "startMeanRaw": 6102.58,
+     "startConfidentPct": 1,
+     "avgQuestionsWhenNeeded": 5.298,
+     "questionsNeededSamples": 198,
+     "finalConfidentPct": 41,
+     "finalTop5HitPct": 77,
+     "finalUniquePct": 37.5,
+     "uniqueClaims": 75,
+     "uniquePrecisionPct": 100
+    },
+    "10": {
+     "samples": 200,
+     "startTop1ProbMean": 0.04,
+     "startTop5HitPct": 7.5,
+     "startMeanEffective": 789.245,
+     "startMeanRaw": 6102.58,
+     "startConfidentPct": 0,
+     "avgQuestionsWhenNeeded": 5.555,
+     "questionsNeededSamples": 200,
+     "finalConfidentPct": 31,
+     "finalTop5HitPct": 66,
+     "finalUniquePct": 17,
+     "uniqueClaims": 34,
+     "uniquePrecisionPct": 100
+    }
+   },
+   "randomBaselineSigma10": {
+    "n": 0,
+    "qN": 0,
+    "qSum": 0,
+    "finConf": 0,
+    "finHit": 0,
+    "avgQuestionsWhenNeeded": 0,
+    "finalConfidentPct": null,
+    "finalTop5HitPct": null
+   }
+  },
+  "perMenu": [
+   {
+    "key": "2026-11-23|早餐|一层",
+    "date": "2026-11-23",
+    "meal": "早餐",
+    "floor": "一层",
+    "dishes": 33,
+    "combos": 46937,
+    "exactRoundHard10": {
+     "totalCombos": 46937,
+     "trials": 46937,
+     "uniqueCount": 34,
+     "uniqueRate": 0.0007243752263672582,
+     "uniquePct": 0.07,
+     "meanCandidates": 321.07,
+     "maxCandidates": 910,
+     "amountOnlyMeanBucket": 5316.678
+    },
+    "exactTenthHard10": {
+     "totalCombos": 46937,
+     "trials": 46937,
+     "uniqueCount": 507,
+     "uniqueRate": 0.010801712934358821,
+     "uniquePct": 1.08,
+     "meanCandidates": 33.806,
+     "maxCandidates": 106,
+     "amountOnlyMeanBucket": 539.512
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.01,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 176.75,
+      "startMeanRaw": 6835.5,
+      "avgQuestions": 6,
+      "finalConfidentPct": 12.5,
+      "finalUniquePct": 12.5,
+      "finalTop5HitPct": 62.5,
+      "uniqueClaims": 1,
+      "uniqueCorrect": 1,
+      "finalMeanEffective": 8.125
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.004,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 724.875,
+      "startMeanRaw": 6835.5,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 62.5,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 21.125
+     }
+    }
+   },
+   {
+    "key": "2026-11-24|早餐|一层",
+    "date": "2026-11-24",
+    "meal": "早餐",
+    "floor": "一层",
+    "dishes": 32,
+    "combos": 41448,
+    "exactRoundHard10": {
+     "totalCombos": 41448,
+     "trials": 41448,
+     "uniqueCount": 39,
+     "uniqueRate": 0.0009409380428488708,
+     "uniquePct": 0.09,
+     "meanCandidates": 294.867,
+     "maxCandidates": 829,
+     "amountOnlyMeanBucket": 4670.07
+    },
+    "exactTenthHard10": {
+     "totalCombos": 41448,
+     "trials": 41448,
+     "uniqueCount": 585,
+     "uniqueRate": 0.014114070642733062,
+     "uniquePct": 1.41,
+     "meanCandidates": 30.944,
+     "maxCandidates": 109,
+     "amountOnlyMeanBucket": 472.717
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.078,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 137.75,
+      "startMeanRaw": 5176.75,
+      "avgQuestions": 5.25,
+      "finalConfidentPct": 25,
+      "finalUniquePct": 25,
+      "finalTop5HitPct": 75,
+      "uniqueClaims": 2,
+      "uniqueCorrect": 2,
+      "finalMeanEffective": 5
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.042,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 494.875,
+      "startMeanRaw": 5176.75,
+      "avgQuestions": 5.375,
+      "finalConfidentPct": 25,
+      "finalUniquePct": 12.5,
+      "finalTop5HitPct": 75,
+      "uniqueClaims": 1,
+      "uniqueCorrect": 1,
+      "finalMeanEffective": 15
+     }
+    }
+   },
+   {
+    "key": "2026-11-25|早餐|一层",
+    "date": "2026-11-25",
+    "meal": "早餐",
+    "floor": "一层",
+    "dishes": 32,
+    "combos": 41448,
+    "exactRoundHard10": {
+     "totalCombos": 41448,
+     "trials": 41448,
+     "uniqueCount": 41,
+     "uniqueRate": 0.0009891912758154796,
+     "uniquePct": 0.1,
+     "meanCandidates": 291.885,
+     "maxCandidates": 846,
+     "amountOnlyMeanBucket": 4574.423
+    },
+    "exactTenthHard10": {
+     "totalCombos": 41448,
+     "trials": 41448,
+     "uniqueCount": 686,
+     "uniqueRate": 0.016550858907546807,
+     "uniquePct": 1.66,
+     "meanCandidates": 32.412,
+     "maxCandidates": 110,
+     "amountOnlyMeanBucket": 469.645
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.079,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 132.875,
+      "startMeanRaw": 4680.375,
+      "avgQuestions": 5,
+      "finalConfidentPct": 50,
+      "finalUniquePct": 50,
+      "finalTop5HitPct": 87.5,
+      "uniqueClaims": 4,
+      "uniqueCorrect": 4,
+      "finalMeanEffective": 3
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.049,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 463.625,
+      "startMeanRaw": 4680.375,
+      "avgQuestions": 5.375,
+      "finalConfidentPct": 25,
+      "finalUniquePct": 12.5,
+      "finalTop5HitPct": 75,
+      "uniqueClaims": 1,
+      "uniqueCorrect": 1,
+      "finalMeanEffective": 18.375
+     }
+    }
+   },
+   {
+    "key": "2026-11-26|早餐|一层",
+    "date": "2026-11-26",
+    "meal": "早餐",
+    "floor": "一层",
+    "dishes": 32,
+    "combos": 41448,
+    "exactRoundHard10": {
+     "totalCombos": 41448,
+     "trials": 41448,
+     "uniqueCount": 41,
+     "uniqueRate": 0.0009891912758154796,
+     "uniquePct": 0.1,
+     "meanCandidates": 292.76,
+     "maxCandidates": 878,
+     "amountOnlyMeanBucket": 4571.236
+    },
+    "exactTenthHard10": {
+     "totalCombos": 41448,
+     "trials": 41448,
+     "uniqueCount": 668,
+     "uniqueRate": 0.016116579810847326,
+     "uniquePct": 1.61,
+     "meanCandidates": 31.675,
+     "maxCandidates": 108,
+     "amountOnlyMeanBucket": 468.453
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 12.5,
+      "startConfidentPct": 12.5,
+      "startTop1ProbMean": 0.135,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 163.375,
+      "startMeanRaw": 5019.25,
+      "avgQuestions": 5.125,
+      "finalConfidentPct": 25,
+      "finalUniquePct": 25,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 2,
+      "uniqueCorrect": 2,
+      "finalMeanEffective": 4.625
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.041,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 512.875,
+      "startMeanRaw": 5019.25,
+      "avgQuestions": 5.375,
+      "finalConfidentPct": 25,
+      "finalUniquePct": 12.5,
+      "finalTop5HitPct": 62.5,
+      "uniqueClaims": 1,
+      "uniqueCorrect": 1,
+      "finalMeanEffective": 19.75
+     }
+    }
+   },
+   {
+    "key": "2026-11-27|早餐|一层",
+    "date": "2026-11-27",
+    "meal": "早餐",
+    "floor": "一层",
+    "dishes": 32,
+    "combos": 41448,
+    "exactRoundHard10": {
+     "totalCombos": 41448,
+     "trials": 41448,
+     "uniqueCount": 40,
+     "uniqueRate": 0.0009650646593321753,
+     "uniquePct": 0.1,
+     "meanCandidates": 295.594,
+     "maxCandidates": 839,
+     "amountOnlyMeanBucket": 4667.838
+    },
+    "exactTenthHard10": {
+     "totalCombos": 41448,
+     "trials": 41448,
+     "uniqueCount": 767,
+     "uniqueRate": 0.01850511484269446,
+     "uniquePct": 1.85,
+     "meanCandidates": 31.434,
+     "maxCandidates": 102,
+     "amountOnlyMeanBucket": 474.459
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 12.5,
+      "startConfidentPct": 12.5,
+      "startTop1ProbMean": 0.137,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 155.5,
+      "startMeanRaw": 4873.125,
+      "avgQuestions": 5.25,
+      "finalConfidentPct": 25,
+      "finalUniquePct": 25,
+      "finalTop5HitPct": 87.5,
+      "uniqueClaims": 2,
+      "uniqueCorrect": 2,
+      "finalMeanEffective": 5.75
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.064,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 495.75,
+      "startMeanRaw": 4873.125,
+      "avgQuestions": 5.5,
+      "finalConfidentPct": 25,
+      "finalUniquePct": 25,
+      "finalTop5HitPct": 37.5,
+      "uniqueClaims": 2,
+      "uniqueCorrect": 2,
+      "finalMeanEffective": 21.125
+     }
+    }
+   },
+   {
+    "key": "2026-11-23|午餐|一层",
+    "date": "2026-11-23",
+    "meal": "午餐",
+    "floor": "一层",
+    "dishes": 43,
+    "combos": 136697,
+    "exactRoundHard10": {
+     "totalCombos": 136697,
+     "trials": 136697,
+     "uniqueCount": 30,
+     "uniqueRate": 0.00021946348493383176,
+     "uniquePct": 0.02,
+     "meanCandidates": 539.543,
+     "maxCandidates": 2323,
+     "amountOnlyMeanBucket": 6655.31
+    },
+    "exactTenthHard10": {
+     "totalCombos": 136697,
+     "trials": 136697,
+     "uniqueCount": 312,
+     "uniqueRate": 0.00228242024331185,
+     "uniquePct": 0.23,
+     "meanCandidates": 67.469,
+     "maxCandidates": 429,
+     "amountOnlyMeanBucket": 712.537
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.011,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 442,
+      "startMeanRaw": 6018.25,
+      "avgQuestions": 6,
+      "finalConfidentPct": 12.5,
+      "finalUniquePct": 12.5,
+      "finalTop5HitPct": 75,
+      "uniqueClaims": 1,
+      "uniqueCorrect": 1,
+      "finalMeanEffective": 13.625
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.007,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 954.875,
+      "startMeanRaw": 6018.25,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 50,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 59.75
+     }
+    }
+   },
+   {
+    "key": "2026-11-24|午餐|一层",
+    "date": "2026-11-24",
+    "meal": "午餐",
+    "floor": "一层",
+    "dishes": 43,
+    "combos": 136697,
+    "exactRoundHard10": {
+     "totalCombos": 136697,
+     "trials": 136697,
+     "uniqueCount": 39,
+     "uniqueRate": 0.00028530253041398126,
+     "uniquePct": 0.03,
+     "meanCandidates": 604.16,
+     "maxCandidates": 2171,
+     "amountOnlyMeanBucket": 7246.361
+    },
+    "exactTenthHard10": {
+     "totalCombos": 136697,
+     "trials": 136697,
+     "uniqueCount": 260,
+     "uniqueRate": 0.001902016869426542,
+     "uniquePct": 0.19,
+     "meanCandidates": 82.653,
+     "maxCandidates": 418,
+     "amountOnlyMeanBucket": 810.529
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.006,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 558,
+      "startMeanRaw": 6302.125,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 75,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 20.625
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.007,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 1096.375,
+      "startMeanRaw": 6302.125,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 50,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 103.75
+     }
+    }
+   },
+   {
+    "key": "2026-11-25|午餐|一层",
+    "date": "2026-11-25",
+    "meal": "午餐",
+    "floor": "一层",
+    "dishes": 43,
+    "combos": 136697,
+    "exactRoundHard10": {
+     "totalCombos": 136697,
+     "trials": 136697,
+     "uniqueCount": 33,
+     "uniqueRate": 0.00024140983342721493,
+     "uniquePct": 0.02,
+     "meanCandidates": 621.566,
+     "maxCandidates": 2947,
+     "amountOnlyMeanBucket": 8116.283
+    },
+    "exactTenthHard10": {
+     "totalCombos": 136697,
+     "trials": 136697,
+     "uniqueCount": 341,
+     "uniqueRate": 0.0024945682787478876,
+     "uniquePct": 0.25,
+     "meanCandidates": 78.698,
+     "maxCandidates": 553,
+     "amountOnlyMeanBucket": 888.382
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.006,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 663.5,
+      "startMeanRaw": 9725.5,
+      "avgQuestions": 6,
+      "finalConfidentPct": 12.5,
+      "finalUniquePct": 12.5,
+      "finalTop5HitPct": 37.5,
+      "uniqueClaims": 1,
+      "uniqueCorrect": 1,
+      "finalMeanEffective": 23.125
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.003,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 1445.625,
+      "startMeanRaw": 9725.5,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 37.5,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 124.625
+     }
+    }
+   },
+   {
+    "key": "2026-11-26|午餐|一层",
+    "date": "2026-11-26",
+    "meal": "午餐",
+    "floor": "一层",
+    "dishes": 43,
+    "combos": 136697,
+    "exactRoundHard10": {
+     "totalCombos": 136697,
+     "trials": 136697,
+     "uniqueCount": 28,
+     "uniqueRate": 0.00020483258593824297,
+     "uniquePct": 0.02,
+     "meanCandidates": 552.273,
+     "maxCandidates": 2171,
+     "amountOnlyMeanBucket": 6875.63
+    },
+    "exactTenthHard10": {
+     "totalCombos": 136697,
+     "trials": 136697,
+     "uniqueCount": 402,
+     "uniqueRate": 0.0029408106981133456,
+     "uniquePct": 0.29,
+     "meanCandidates": 71.48,
+     "maxCandidates": 445,
+     "amountOnlyMeanBucket": 760.754
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.011,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 389.25,
+      "startMeanRaw": 6487.875,
+      "avgQuestions": 5.875,
+      "finalConfidentPct": 12.5,
+      "finalUniquePct": 12.5,
+      "finalTop5HitPct": 87.5,
+      "uniqueClaims": 1,
+      "uniqueCorrect": 1,
+      "finalMeanEffective": 7
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.005,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 935.125,
+      "startMeanRaw": 6487.875,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 50,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 31.75
+     }
+    }
+   },
+   {
+    "key": "2026-11-27|午餐|一层",
+    "date": "2026-11-27",
+    "meal": "午餐",
+    "floor": "一层",
+    "dishes": 42,
+    "combos": 124313,
+    "exactRoundHard10": {
+     "totalCombos": 124313,
+     "trials": 124313,
+     "uniqueCount": 41,
+     "uniqueRate": 0.00032981265032619276,
+     "uniquePct": 0.03,
+     "meanCandidates": 525.256,
+     "maxCandidates": 2103,
+     "amountOnlyMeanBucket": 6436.911
+    },
+    "exactTenthHard10": {
+     "totalCombos": 124313,
+     "trials": 124313,
+     "uniqueCount": 265,
+     "uniqueRate": 0.0021317159106449043,
+     "uniquePct": 0.21,
+     "meanCandidates": 70.982,
+     "maxCandidates": 342,
+     "amountOnlyMeanBucket": 717.502
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.007,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 488.125,
+      "startMeanRaw": 6390.75,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 50,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 19.75
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.005,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 1087.125,
+      "startMeanRaw": 6390.75,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 25,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 42.125
+     }
+    }
+   },
+   {
+    "key": "2026-11-23|午餐|二层",
+    "date": "2026-11-23",
+    "meal": "午餐",
+    "floor": "二层",
+    "dishes": 53,
+    "combos": 317682,
+    "exactRoundHard10": {
+     "totalCombos": 317682,
+     "trials": 317682,
+     "uniqueCount": 16,
+     "uniqueRate": 0.00005036483023904407,
+     "uniquePct": 0.01,
+     "meanCandidates": 1756.125,
+     "maxCandidates": 6282,
+     "amountOnlyMeanBucket": 18191.957
+    },
+    "exactTenthHard10": {
+     "totalCombos": 317682,
+     "trials": 317682,
+     "uniqueCount": 180,
+     "uniqueRate": 0.0005666043401892459,
+     "uniquePct": 0.06,
+     "meanCandidates": 209.596,
+     "maxCandidates": 1040,
+     "amountOnlyMeanBucket": 1981.772
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.007,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 1699,
+      "startMeanRaw": 18786.625,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 12.5,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 118.25
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.008,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 2204.75,
+      "startMeanRaw": 18786.625,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 12.5,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 157.5
+     }
+    }
+   },
+   {
+    "key": "2026-11-24|午餐|二层",
+    "date": "2026-11-24",
+    "meal": "午餐",
+    "floor": "二层",
+    "dishes": 54,
+    "combos": 342540,
+    "exactRoundHard10": {
+     "totalCombos": 342540,
+     "trials": 342540,
+     "uniqueCount": 11,
+     "uniqueRate": 0.000032113037893384715,
+     "uniquePct": 0,
+     "meanCandidates": 1583.795,
+     "maxCandidates": 8344,
+     "amountOnlyMeanBucket": 18151.467
+    },
+    "exactTenthHard10": {
+     "totalCombos": 342540,
+     "trials": 342540,
+     "uniqueCount": 202,
+     "uniqueRate": 0.000589712150405792,
+     "uniquePct": 0.06,
+     "meanCandidates": 210.47,
+     "maxCandidates": 1667,
+     "amountOnlyMeanBucket": 2055.458
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.002,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 1593.5,
+      "startMeanRaw": 19310.625,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 25,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 29.375
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.001,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 2265.125,
+      "startMeanRaw": 19310.625,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 12.5,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 285
+     }
+    }
+   },
+   {
+    "key": "2026-11-25|午餐|二层",
+    "date": "2026-11-25",
+    "meal": "午餐",
+    "floor": "二层",
+    "dishes": 53,
+    "combos": 317682,
+    "exactRoundHard10": {
+     "totalCombos": 317682,
+     "trials": 317682,
+     "uniqueCount": 9,
+     "uniqueRate": 0.00002833021700946229,
+     "uniquePct": 0,
+     "meanCandidates": 1642.605,
+     "maxCandidates": 7088,
+     "amountOnlyMeanBucket": 16660.551
+    },
+    "exactTenthHard10": {
+     "totalCombos": 317682,
+     "trials": 317682,
+     "uniqueCount": 151,
+     "uniqueRate": 0.00047531808538097846,
+     "uniquePct": 0.05,
+     "meanCandidates": 195.27,
+     "maxCandidates": 1229,
+     "amountOnlyMeanBucket": 1818.409
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.008,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 868,
+      "startMeanRaw": 17025.5,
+      "avgQuestions": 6,
+      "finalConfidentPct": 12.5,
+      "finalUniquePct": 12.5,
+      "finalTop5HitPct": 50,
+      "uniqueClaims": 1,
+      "uniqueCorrect": 1,
+      "finalMeanEffective": 23.5
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.008,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 1615.625,
+      "startMeanRaw": 17025.5,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 50,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 177.25
+     }
+    }
+   },
+   {
+    "key": "2026-11-26|午餐|二层",
+    "date": "2026-11-26",
+    "meal": "午餐",
+    "floor": "二层",
+    "dishes": 52,
+    "combos": 294203,
+    "exactRoundHard10": {
+     "totalCombos": 294203,
+     "trials": 294203,
+     "uniqueCount": 10,
+     "uniqueRate": 0.00003399013606251466,
+     "uniquePct": 0,
+     "meanCandidates": 1651.101,
+     "maxCandidates": 6694,
+     "amountOnlyMeanBucket": 15906.694
+    },
+    "exactTenthHard10": {
+     "totalCombos": 294203,
+     "trials": 294203,
+     "uniqueCount": 213,
+     "uniqueRate": 0.0007239898981315623,
+     "uniquePct": 0.07,
+     "meanCandidates": 203.755,
+     "maxCandidates": 1131,
+     "amountOnlyMeanBucket": 1749.013
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.007,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 1162,
+      "startMeanRaw": 14352,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 50,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 85.375
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.003,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 2021.625,
+      "startMeanRaw": 14352,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 37.5,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 166.375
+     }
+    }
+   },
+   {
+    "key": "2026-11-27|午餐|二层",
+    "date": "2026-11-27",
+    "meal": "午餐",
+    "floor": "二层",
+    "dishes": 52,
+    "combos": 294203,
+    "exactRoundHard10": {
+     "totalCombos": 294203,
+     "trials": 294203,
+     "uniqueCount": 15,
+     "uniqueRate": 0.00005098520409377199,
+     "uniquePct": 0.01,
+     "meanCandidates": 1573.281,
+     "maxCandidates": 6855,
+     "amountOnlyMeanBucket": 16519.144
+    },
+    "exactTenthHard10": {
+     "totalCombos": 294203,
+     "trials": 294203,
+     "uniqueCount": 186,
+     "uniqueRate": 0.0006322165307627726,
+     "uniquePct": 0.06,
+     "meanCandidates": 192.579,
+     "maxCandidates": 976,
+     "amountOnlyMeanBucket": 1825.534
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.002,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 1518.625,
+      "startMeanRaw": 16592.125,
+      "avgQuestions": 6,
+      "finalConfidentPct": 12.5,
+      "finalUniquePct": 12.5,
+      "finalTop5HitPct": 50,
+      "uniqueClaims": 1,
+      "uniqueCorrect": 1,
+      "finalMeanEffective": 66.375
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.001,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 2713.75,
+      "startMeanRaw": 16592.125,
+      "avgQuestions": 6,
+      "finalConfidentPct": 0,
+      "finalUniquePct": 0,
+      "finalTop5HitPct": 25,
+      "uniqueClaims": 0,
+      "uniqueCorrect": 0,
+      "finalMeanEffective": 133
+     }
+    }
+   },
+   {
+    "key": "2026-11-23|午餐|三层",
+    "date": "2026-11-23",
+    "meal": "午餐",
+    "floor": "三层",
+    "dishes": 21,
+    "combos": 7546,
+    "exactRoundHard10": {
+     "totalCombos": 7546,
+     "trials": 7546,
+     "uniqueCount": 26,
+     "uniqueRate": 0.0034455340577789558,
+     "uniquePct": 0.34,
+     "meanCandidates": 68.088,
+     "maxCandidates": 203,
+     "amountOnlyMeanBucket": 393.453
+    },
+    "exactTenthHard10": {
+     "totalCombos": 7546,
+     "trials": 7546,
+     "uniqueCount": 219,
+     "uniqueRate": 0.029021998409753513,
+     "uniquePct": 2.9,
+     "meanCandidates": 13.841,
+     "maxCandidates": 58,
+     "amountOnlyMeanBucket": 50.248
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.026,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 68.25,
+      "startMeanRaw": 465.25,
+      "avgQuestions": 5.625,
+      "finalConfidentPct": 37.5,
+      "finalUniquePct": 37.5,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 3,
+      "uniqueCorrect": 3,
+      "finalMeanEffective": 2.875
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.032,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 96.625,
+      "startMeanRaw": 465.25,
+      "avgQuestions": 5.75,
+      "finalConfidentPct": 37.5,
+      "finalUniquePct": 37.5,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 3,
+      "uniqueCorrect": 3,
+      "finalMeanEffective": 2.75
+     }
+    }
+   },
+   {
+    "key": "2026-11-24|午餐|三层",
+    "date": "2026-11-24",
+    "meal": "午餐",
+    "floor": "三层",
+    "dishes": 20,
+    "combos": 6195,
+    "exactRoundHard10": {
+     "totalCombos": 6195,
+     "trials": 6195,
+     "uniqueCount": 26,
+     "uniqueRate": 0.004196933010492333,
+     "uniquePct": 0.42,
+     "meanCandidates": 44.782,
+     "maxCandidates": 153,
+     "amountOnlyMeanBucket": 283.371
+    },
+    "exactTenthHard10": {
+     "totalCombos": 6195,
+     "trials": 6195,
+     "uniqueCount": 270,
+     "uniqueRate": 0.043583535108958835,
+     "uniquePct": 4.36,
+     "meanCandidates": 10.452,
+     "maxCandidates": 42,
+     "amountOnlyMeanBucket": 41.341
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.108,
+      "startTop5HitPct": 50,
+      "startMeanEffective": 23.5,
+      "startMeanRaw": 262.25,
+      "avgQuestions": 3.625,
+      "finalConfidentPct": 87.5,
+      "finalUniquePct": 87.5,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 7,
+      "uniqueCorrect": 7,
+      "finalMeanEffective": 1.125
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.084,
+      "startTop5HitPct": 25,
+      "startMeanEffective": 43.5,
+      "startMeanRaw": 262.25,
+      "avgQuestions": 4.25,
+      "finalConfidentPct": 87.5,
+      "finalUniquePct": 25,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 2,
+      "uniqueCorrect": 2,
+      "finalMeanEffective": 1.875
+     }
+    }
+   },
+   {
+    "key": "2026-11-25|午餐|三层",
+    "date": "2026-11-25",
+    "meal": "午餐",
+    "floor": "三层",
+    "dishes": 20,
+    "combos": 6195,
+    "exactRoundHard10": {
+     "totalCombos": 6195,
+     "trials": 6195,
+     "uniqueCount": 23,
+     "uniqueRate": 0.0037126715092816787,
+     "uniquePct": 0.37,
+     "meanCandidates": 39.064,
+     "maxCandidates": 117,
+     "amountOnlyMeanBucket": 357.261
+    },
+    "exactTenthHard10": {
+     "totalCombos": 6195,
+     "trials": 6195,
+     "uniqueCount": 412,
+     "uniqueRate": 0.06650524616626312,
+     "uniquePct": 6.65,
+     "meanCandidates": 6.263,
+     "maxCandidates": 24,
+     "amountOnlyMeanBucket": 44.698
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.111,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 34.125,
+      "startMeanRaw": 335.25,
+      "avgQuestions": 4.875,
+      "finalConfidentPct": 75,
+      "finalUniquePct": 75,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 6,
+      "uniqueCorrect": 6,
+      "finalMeanEffective": 1.25
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.046,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 60.75,
+      "startMeanRaw": 335.25,
+      "avgQuestions": 5.25,
+      "finalConfidentPct": 87.5,
+      "finalUniquePct": 50,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 4,
+      "uniqueCorrect": 4,
+      "finalMeanEffective": 2
+     }
+    }
+   },
+   {
+    "key": "2026-11-26|午餐|三层",
+    "date": "2026-11-26",
+    "meal": "午餐",
+    "floor": "三层",
+    "dishes": 20,
+    "combos": 6195,
+    "exactRoundHard10": {
+     "totalCombos": 6195,
+     "trials": 6195,
+     "uniqueCount": 19,
+     "uniqueRate": 0.0030669895076674736,
+     "uniquePct": 0.31,
+     "meanCandidates": 81.081,
+     "maxCandidates": 252,
+     "amountOnlyMeanBucket": 323.301
+    },
+    "exactTenthHard10": {
+     "totalCombos": 6195,
+     "trials": 6195,
+     "uniqueCount": 143,
+     "uniqueRate": 0.023083131557707828,
+     "uniquePct": 2.31,
+     "meanCandidates": 16.36,
+     "maxCandidates": 56,
+     "amountOnlyMeanBucket": 45.345
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.041,
+      "startTop5HitPct": 25,
+      "startMeanEffective": 61,
+      "startMeanRaw": 274.875,
+      "avgQuestions": 5.25,
+      "finalConfidentPct": 62.5,
+      "finalUniquePct": 62.5,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 5,
+      "uniqueCorrect": 5,
+      "finalMeanEffective": 1.625
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.042,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 77.875,
+      "startMeanRaw": 274.875,
+      "avgQuestions": 5.5,
+      "finalConfidentPct": 50,
+      "finalUniquePct": 25,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 2,
+      "uniqueCorrect": 2,
+      "finalMeanEffective": 3.25
+     }
+    }
+   },
+   {
+    "key": "2026-11-27|午餐|三层",
+    "date": "2026-11-27",
+    "meal": "午餐",
+    "floor": "三层",
+    "dishes": 21,
+    "combos": 7546,
+    "exactRoundHard10": {
+     "totalCombos": 7546,
+     "trials": 7546,
+     "uniqueCount": 26,
+     "uniqueRate": 0.0034455340577789558,
+     "uniquePct": 0.34,
+     "meanCandidates": 39.117,
+     "maxCandidates": 112,
+     "amountOnlyMeanBucket": 361.608
+    },
+    "exactTenthHard10": {
+     "totalCombos": 7546,
+     "trials": 7546,
+     "uniqueCount": 376,
+     "uniqueRate": 0.049827723297111055,
+     "uniquePct": 4.98,
+     "meanCandidates": 8.382,
+     "maxCandidates": 30,
+     "amountOnlyMeanBucket": 47.836
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.09,
+      "startTop5HitPct": 25,
+      "startMeanEffective": 29.875,
+      "startMeanRaw": 366.75,
+      "avgQuestions": 4.5,
+      "finalConfidentPct": 87.5,
+      "finalUniquePct": 87.5,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 7,
+      "uniqueCorrect": 7,
+      "finalMeanEffective": 1.25
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.076,
+      "startTop5HitPct": 25,
+      "startMeanEffective": 70.5,
+      "startMeanRaw": 366.75,
+      "avgQuestions": 5.125,
+      "finalConfidentPct": 75,
+      "finalUniquePct": 62.5,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 5,
+      "uniqueCorrect": 5,
+      "finalMeanEffective": 2
+     }
+    }
+   },
+   {
+    "key": "2026-11-23|晚餐|一层",
+    "date": "2026-11-23",
+    "meal": "晚餐",
+    "floor": "一层",
+    "dishes": 24,
+    "combos": 12950,
+    "exactRoundHard10": {
+     "totalCombos": 12950,
+     "trials": 12950,
+     "uniqueCount": 41,
+     "uniqueRate": 0.003166023166023166,
+     "uniquePct": 0.32,
+     "meanCandidates": 49.248,
+     "maxCandidates": 161,
+     "amountOnlyMeanBucket": 668.501
+    },
+    "exactTenthHard10": {
+     "totalCombos": 12950,
+     "trials": 12950,
+     "uniqueCount": 686,
+     "uniqueRate": 0.05297297297297297,
+     "uniquePct": 5.3,
+     "meanCandidates": 8.505,
+     "maxCandidates": 33,
+     "amountOnlyMeanBucket": 79.926
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.132,
+      "startTop5HitPct": 25,
+      "startMeanEffective": 32.75,
+      "startMeanRaw": 743.625,
+      "avgQuestions": 4.5,
+      "finalConfidentPct": 75,
+      "finalUniquePct": 75,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 6,
+      "uniqueCorrect": 6,
+      "finalMeanEffective": 1.5
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.085,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 90.75,
+      "startMeanRaw": 743.625,
+      "avgQuestions": 5.125,
+      "finalConfidentPct": 62.5,
+      "finalUniquePct": 37.5,
+      "finalTop5HitPct": 87.5,
+      "uniqueClaims": 3,
+      "uniqueCorrect": 3,
+      "finalMeanEffective": 5.5
+     }
+    }
+   },
+   {
+    "key": "2026-11-24|晚餐|一层",
+    "date": "2026-11-24",
+    "meal": "晚餐",
+    "floor": "一层",
+    "dishes": 24,
+    "combos": 12950,
+    "exactRoundHard10": {
+     "totalCombos": 12950,
+     "trials": 12950,
+     "uniqueCount": 43,
+     "uniqueRate": 0.0033204633204633204,
+     "uniquePct": 0.33,
+     "meanCandidates": 45.299,
+     "maxCandidates": 150,
+     "amountOnlyMeanBucket": 709.266
+    },
+    "exactTenthHard10": {
+     "totalCombos": 12950,
+     "trials": 12950,
+     "uniqueCount": 601,
+     "uniqueRate": 0.04640926640926641,
+     "uniquePct": 4.64,
+     "meanCandidates": 6.704,
+     "maxCandidates": 32,
+     "amountOnlyMeanBucket": 79.114
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.166,
+      "startTop5HitPct": 25,
+      "startMeanEffective": 20.375,
+      "startMeanRaw": 723.75,
+      "avgQuestions": 3.5,
+      "finalConfidentPct": 100,
+      "finalUniquePct": 62.5,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 5,
+      "uniqueCorrect": 5,
+      "finalMeanEffective": 1.75
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.091,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 80.625,
+      "startMeanRaw": 723.75,
+      "avgQuestions": 5.125,
+      "finalConfidentPct": 50,
+      "finalUniquePct": 12.5,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 1,
+      "uniqueCorrect": 1,
+      "finalMeanEffective": 2.875
+     }
+    }
+   },
+   {
+    "key": "2026-11-25|晚餐|一层",
+    "date": "2026-11-25",
+    "meal": "晚餐",
+    "floor": "一层",
+    "dishes": 24,
+    "combos": 12950,
+    "exactRoundHard10": {
+     "totalCombos": 12950,
+     "trials": 12950,
+     "uniqueCount": 27,
+     "uniqueRate": 0.002084942084942085,
+     "uniquePct": 0.21,
+     "meanCandidates": 52.808,
+     "maxCandidates": 142,
+     "amountOnlyMeanBucket": 642.02
+    },
+    "exactTenthHard10": {
+     "totalCombos": 12950,
+     "trials": 12950,
+     "uniqueCount": 805,
+     "uniqueRate": 0.062162162162162166,
+     "uniquePct": 6.22,
+     "meanCandidates": 6.834,
+     "maxCandidates": 25,
+     "amountOnlyMeanBucket": 67.659
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.168,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 24.75,
+      "startMeanRaw": 555,
+      "avgQuestions": 4.375,
+      "finalConfidentPct": 100,
+      "finalUniquePct": 87.5,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 7,
+      "uniqueCorrect": 7,
+      "finalMeanEffective": 1.25
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.105,
+      "startTop5HitPct": 0,
+      "startMeanEffective": 51.75,
+      "startMeanRaw": 555,
+      "avgQuestions": 5.125,
+      "finalConfidentPct": 75,
+      "finalUniquePct": 37.5,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 3,
+      "uniqueCorrect": 3,
+      "finalMeanEffective": 4.75
+     }
+    }
+   },
+   {
+    "key": "2026-11-26|晚餐|一层",
+    "date": "2026-11-26",
+    "meal": "晚餐",
+    "floor": "一层",
+    "dishes": 24,
+    "combos": 12950,
+    "exactRoundHard10": {
+     "totalCombos": 12950,
+     "trials": 12950,
+     "uniqueCount": 38,
+     "uniqueRate": 0.0029343629343629345,
+     "uniquePct": 0.29,
+     "meanCandidates": 46.405,
+     "maxCandidates": 149,
+     "amountOnlyMeanBucket": 722.521
+    },
+    "exactTenthHard10": {
+     "totalCombos": 12950,
+     "trials": 12950,
+     "uniqueCount": 790,
+     "uniqueRate": 0.061003861003861,
+     "uniquePct": 6.1,
+     "meanCandidates": 7.427,
+     "maxCandidates": 30,
+     "amountOnlyMeanBucket": 91.192
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.098,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 33.875,
+      "startMeanRaw": 717.125,
+      "avgQuestions": 4.375,
+      "finalConfidentPct": 100,
+      "finalUniquePct": 75,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 6,
+      "uniqueCorrect": 6,
+      "finalMeanEffective": 1.75
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.091,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 74.125,
+      "startMeanRaw": 717.125,
+      "avgQuestions": 5.125,
+      "finalConfidentPct": 75,
+      "finalUniquePct": 50,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 4,
+      "uniqueCorrect": 4,
+      "finalMeanEffective": 3.25
+     }
+    }
+   },
+   {
+    "key": "2026-11-27|晚餐|一层",
+    "date": "2026-11-27",
+    "meal": "晚餐",
+    "floor": "一层",
+    "dishes": 24,
+    "combos": 12950,
+    "exactRoundHard10": {
+     "totalCombos": 12950,
+     "trials": 12950,
+     "uniqueCount": 29,
+     "uniqueRate": 0.0022393822393822396,
+     "uniquePct": 0.22,
+     "meanCandidates": 44.674,
+     "maxCandidates": 141,
+     "amountOnlyMeanBucket": 613.672
+    },
+    "exactTenthHard10": {
+     "totalCombos": 12950,
+     "trials": 12950,
+     "uniqueCount": 809,
+     "uniqueRate": 0.06247104247104247,
+     "uniquePct": 6.25,
+     "meanCandidates": 6.348,
+     "maxCandidates": 24,
+     "amountOnlyMeanBucket": 68.07
+    },
+    "sampleGauss": {
+     "1": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.138,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 17,
+      "startMeanRaw": 544.25,
+      "avgQuestions": 4,
+      "finalConfidentPct": 100,
+      "finalUniquePct": 87.5,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 7,
+      "uniqueCorrect": 7,
+      "finalMeanEffective": 1.25
+     },
+     "10": {
+      "samples": 8,
+      "startUniquePct": 0,
+      "startConfidentPct": 0,
+      "startTop1ProbMean": 0.093,
+      "startTop5HitPct": 12.5,
+      "startMeanEffective": 52.625,
+      "startMeanRaw": 544.25,
+      "avgQuestions": 4.875,
+      "finalConfidentPct": 75,
+      "finalUniquePct": 25,
+      "finalTop5HitPct": 100,
+      "uniqueClaims": 2,
+      "uniqueCorrect": 2,
+      "finalMeanEffective": 3
+     }
+    }
+   }
+  ]
+ },
+ "tutorial": {
+  "dishes": 8,
+  "combos": 28,
+  "exactRoundHard10": {
+   "totalCombos": 28,
+   "trials": 28,
+   "uniqueCount": 11,
+   "uniqueRate": 0.39285714285714285,
+   "uniquePct": 39.29,
+   "meanCandidates": 2.143,
+   "maxCandidates": 3,
+   "amountOnlyMeanBucket": 3.929
+  },
+  "exactTenthHard10": {
+   "totalCombos": 28,
+   "trials": 28,
+   "uniqueCount": 16,
+   "uniqueRate": 0.5714285714285714,
+   "uniquePct": 57.14,
+   "meanCandidates": 1.429,
+   "maxCandidates": 2,
+   "amountOnlyMeanBucket": 1.429
+  },
+  "gauss": {
+   "1": {
+    "samples": 28,
+    "startUniquePct": 39.29,
+    "startConfidentPct": 39.29,
+    "startTop1ProbMean": 0.628,
+    "startTop5HitPct": 100,
+    "startMeanEffective": 2.143,
+    "startMeanRaw": 3.929,
+    "avgQuestions": 0.964,
+    "finalConfidentPct": 100,
+    "finalUniquePct": 100,
+    "finalTop5HitPct": 100,
+    "uniqueClaims": 28,
+    "uniqueCorrect": 28,
+    "finalMeanEffective": 1
+   },
+   "2": {
+    "samples": 28,
+    "startUniquePct": 39.29,
+    "startConfidentPct": 39.29,
+    "startTop1ProbMean": 0.628,
+    "startTop5HitPct": 100,
+    "startMeanEffective": 2.143,
+    "startMeanRaw": 3.929,
+    "avgQuestions": 0.964,
+    "finalConfidentPct": 100,
+    "finalUniquePct": 100,
+    "finalTop5HitPct": 100,
+    "uniqueClaims": 28,
+    "uniqueCorrect": 28,
+    "finalMeanEffective": 1
+   },
+   "3": {
+    "samples": 28,
+    "startUniquePct": 39.29,
+    "startConfidentPct": 39.29,
+    "startTop1ProbMean": 0.628,
+    "startTop5HitPct": 100,
+    "startMeanEffective": 2.143,
+    "startMeanRaw": 3.929,
+    "avgQuestions": 0.964,
+    "finalConfidentPct": 100,
+    "finalUniquePct": 100,
+    "finalTop5HitPct": 100,
+    "uniqueClaims": 28,
+    "uniqueCorrect": 28,
+    "finalMeanEffective": 1
+   },
+   "5": {
+    "samples": 28,
+    "startUniquePct": 39.29,
+    "startConfidentPct": 39.29,
+    "startTop1ProbMean": 0.628,
+    "startTop5HitPct": 100,
+    "startMeanEffective": 2.143,
+    "startMeanRaw": 3.929,
+    "avgQuestions": 0.964,
+    "finalConfidentPct": 100,
+    "finalUniquePct": 100,
+    "finalTop5HitPct": 100,
+    "uniqueClaims": 28,
+    "uniqueCorrect": 28,
+    "finalMeanEffective": 1
+   },
+   "10": {
+    "samples": 28,
+    "startUniquePct": 35.71,
+    "startConfidentPct": 39.29,
+    "startTop1ProbMean": 0.628,
+    "startTop5HitPct": 100,
+    "startMeanEffective": 2.143,
+    "startMeanRaw": 3.929,
+    "avgQuestions": 0.964,
+    "finalConfidentPct": 100,
+    "finalUniquePct": 85.71,
+    "finalTop5HitPct": 100,
+    "uniqueClaims": 24,
+    "uniqueCorrect": 24,
+    "finalMeanEffective": 1
+   },
+   "0.5": {
+    "samples": 28,
+    "startUniquePct": 39.29,
+    "startConfidentPct": 39.29,
+    "startTop1ProbMean": 0.628,
+    "startTop5HitPct": 100,
+    "startMeanEffective": 2.143,
+    "startMeanRaw": 3.929,
+    "avgQuestions": 0.964,
+    "finalConfidentPct": 100,
+    "finalUniquePct": 100,
+    "finalTop5HitPct": 100,
+    "uniqueClaims": 28,
+    "uniqueCorrect": 28,
+    "finalMeanEffective": 1
+   }
+  }
+ },
+ "nofry": {
+  "dishes": 35,
+  "combos": 59535,
+  "exactRoundHard10": {
+   "totalCombos": 59535,
+   "trials": 59535,
+   "uniqueCount": 26,
+   "uniqueRate": 0.00043671789703535733,
+   "uniquePct": 0.04,
+   "meanCandidates": 278.743,
+   "maxCandidates": 962,
+   "amountOnlyMeanBucket": 2746.189
+  },
+  "gauss10": {
+   "samples": 60,
+   "startUniquePct": 0,
+   "startConfidentPct": 0,
+   "startTop1ProbMean": 0.019,
+   "startTop5HitPct": 3.33,
+   "startMeanEffective": 408.633,
+   "startMeanRaw": 2865.433,
+   "avgQuestions": 5.9,
+   "finalConfidentPct": 11.67,
+   "finalUniquePct": 3.33,
+   "finalTop5HitPct": 66.67,
+   "uniqueClaims": 2,
+   "uniqueCorrect": 2,
+   "finalMeanEffective": 17.25
+  }
+ }
+}
