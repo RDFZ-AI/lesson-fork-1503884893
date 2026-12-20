@@ -5,9 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="模拟食堂：实验里检测端只凭金额与重量两个读数独立识别并反馈；闯关里你是人类检测官 07，要在限时内多于机器检测 T-06 完成多单盲样复核。五夜评级、异象干扰与五种结局的 2D 纯前端推理对抗游戏。">
 <title>模拟食堂 · 值班终端</title>
+<script>
+(function () {
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+  var path = location.pathname;
+  if (/\/index\.html$/.test(path)) path = path.slice(0, -10);
+  if (!path.endsWith('/')) path += '/';
+  var base = document.createElement('base');
+  base.href = location.origin + path;
+  document.head.appendChild(base);
+})();
+</script>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<p style="margin:0;padding:8px 16px;background:#183331;color:#fff;font:14px/1.5 sans-serif">本课件仅在本机保存游戏进度，不向教师提交成绩。平台学生登录不会认领或同步本机存档；共用设备会共用此浏览器的存档。</p>
 <div id="app"></div>
 <noscript><p style="padding:24px;color:#fff">需要启用 JavaScript 才能运行《模拟食堂》。</p></noscript>
 <script src="data/bundle.js"></script>
